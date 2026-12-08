@@ -91,7 +91,7 @@ nav a {
   color: var(--muted);
   transition: color .2s;
 }
-nav a:hover { color: var(--accent); }
+nav a:hover, nav a[aria-current="page"] { color: var(--accent); }
 
 main.wrap { padding-top: 48px; padding-bottom: 72px; min-height: 60vh; }
 
@@ -285,7 +285,8 @@ main > .card:first-child { padding-top: 4px; }
 }
 
 /* About page */
-.page-about .post-head { margin-bottom: 36px; }
+/* The About heading is kept for screen readers and hidden visually; the menu marks the page instead. */
+.page-about .post-head { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .author-card { display: flex; flex-direction: row-reverse; justify-content: center; align-items: center; gap: 52px; margin: 0 0 34px; }
 .author-card img { width: 200px; height: auto; aspect-ratio: 0.74; object-fit: cover; object-position: 90% 35%; border-radius: 1px; filter: grayscale(100%) contrast(1.02); opacity: .94; flex: none; }
 .author-card p { margin: 0; }
